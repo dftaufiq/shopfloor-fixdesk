@@ -1,0 +1,470 @@
+[
+  {
+    "case_id": "case-1-text-en-straightforward",
+    "backend": "local-fallback (TF-IDF) — set SIE_API_KEY for SIE Serverless",
+    "input": {
+      "format": "text",
+      "format_label": "WhatsApp text message",
+      "language": "en",
+      "raw": "CNC machine 3 spindle is getting very hot and alarm E-402 comes after 20 minutes of running. Please send the fix."
+    },
+    "extraction": {
+      "machine_id": "CNC-3",
+      "machine_confidence": 0.78,
+      "machine_evidence": [
+        "name word 'machine'",
+        "reference 'cnc'"
+      ],
+      "error_codes": [
+        "E-402"
+      ],
+      "symptoms": [
+        "alarm",
+        "overheating",
+        "spindle"
+      ],
+      "language": "en"
+    },
+    "match": {
+      "fix_id": "F-101",
+      "confidence": 0.818,
+      "abstained": false,
+      "candidates": [
+        {
+          "fix_id": "F-101",
+          "machine_id": "CNC-3",
+          "confidence": 0.818,
+          "signals": {
+            "semantic": 0.489,
+            "error_code_match": true,
+            "symptom_overlap": 1.0,
+            "machine_match": true
+          }
+        },
+        {
+          "fix_id": "F-107",
+          "machine_id": "CNC-3",
+          "confidence": 0.268,
+          "signals": {
+            "semantic": 0.213,
+            "error_code_match": false,
+            "symptom_overlap": 0.333,
+            "machine_match": true
+          }
+        },
+        {
+          "fix_id": "F-102",
+          "machine_id": "CNC-3",
+          "confidence": 0.23,
+          "signals": {
+            "semantic": 0.117,
+            "error_code_match": false,
+            "symptom_overlap": 0.333,
+            "machine_match": true
+          }
+        }
+      ]
+    },
+    "decision": {
+      "status": "APPROVE",
+      "reasons": [
+        "Matched past fix F-101 (Spindle overheating with alarm E-402) with confidence 0.82.",
+        "Parts in stock: Coolant pump filter x1 (stock 4). Estimated cost Rs 850, within the technician authority limit.",
+        "Approved for in-house repair by the reporting technician."
+      ],
+      "missing": [],
+      "estimated_cost_inr": 850,
+      "pending_human_approval": false,
+      "fix_id": "F-101"
+    },
+    "reply": {
+      "language": "en",
+      "text": "Understood. CNC Milling Machine 3 has had this problem before: Spindle overheating with alarm E-402. Root cause last time: Clogged coolant pump filter starving spindle cooling. Fix steps:\n  1. Stop the machine and let the spindle cool below 40 C\n  2. Open the coolant pump cover and remove the filter (SP-CPF-01)\n  3. Fit the new filter and top up coolant to the mark\n  4. Run the spindle at 2000 rpm for 5 minutes and confirm no alarm\nReply 'done' on this number when finished."
+    },
+    "guard": {
+      "passed": true,
+      "findings": []
+    },
+    "audit": [
+      "intake: WhatsApp text message",
+      "extraction: machine=CNC-3 codes=['E-402'] symptoms=['alarm', 'overheating', 'spindle']",
+      "match: fix=F-101 abstained=False",
+      "decision: APPROVE cost_inr=850 human_approval_pending=False",
+      "guard: passed=True"
+    ]
+  },
+  {
+    "case_id": "case-2-voice-hinglish-messy-reference",
+    "backend": "local-fallback (TF-IDF) — set SIE_API_KEY for SIE Serverless",
+    "input": {
+      "format": "voice",
+      "format_label": "voice note (transcript)",
+      "language": "hi-Latn (Hinglish)",
+      "raw": "Bhaiya, woh teesri wali badi machine jo plastic ke part banati hai, usme pressure nahi ban raha, plastic bahar aa raha hai nozzle se, part chhote ban rahe hain."
+    },
+    "extraction": {
+      "machine_id": "INJ-1",
+      "machine_confidence": 0.99,
+      "machine_evidence": [
+        "name word 'machine'",
+        "reference 'plastic'",
+        "reference 'plastic ke part'",
+        "reference 'badi machine'"
+      ],
+      "error_codes": [],
+      "symptoms": [
+        "leakage",
+        "nozzle",
+        "pressure_drop"
+      ],
+      "language": "hi-Latn (Hinglish)"
+    },
+    "match": {
+      "fix_id": "F-103",
+      "confidence": 0.556,
+      "abstained": false,
+      "candidates": [
+        {
+          "fix_id": "F-103",
+          "machine_id": "INJ-1",
+          "confidence": 0.556,
+          "signals": {
+            "semantic": 0.515,
+            "error_code_match": false,
+            "symptom_overlap": 1.0,
+            "machine_match": true
+          }
+        },
+        {
+          "fix_id": "F-105",
+          "machine_id": "AIR-1",
+          "confidence": 0.194,
+          "signals": {
+            "semantic": 0.173,
+            "error_code_match": false,
+            "symptom_overlap": 0.5,
+            "machine_match": false
+          }
+        },
+        {
+          "fix_id": "F-101",
+          "machine_id": "CNC-3",
+          "confidence": 0.003,
+          "signals": {
+            "semantic": 0.008,
+            "error_code_match": false,
+            "symptom_overlap": 0.0,
+            "machine_match": false
+          }
+        }
+      ]
+    },
+    "decision": {
+      "status": "APPROVE",
+      "reasons": [
+        "Matched past fix F-103 (Nozzle leakage with moulding pressure drop) with confidence 0.56.",
+        "Parts in stock: Nozzle tip IM-450 x1 (stock 2). Estimated cost Rs 3,400, within the technician authority limit.",
+        "Approved for in-house repair by the reporting technician."
+      ],
+      "missing": [],
+      "estimated_cost_inr": 3400,
+      "pending_human_approval": false,
+      "fix_id": "F-103"
+    },
+    "reply": {
+      "language": "hi-Latn (Hinglish)",
+      "text": "Samajh gaya. Injection Moulding Machine 1 par pehle bhi ye problem aayi thi: Nozzle leakage with moulding pressure drop. Kaaran: Worn nozzle tip letting melt escape so pressure cannot build. Fix ke steps:\n  1. Purge the barrel and bring the nozzle to working temperature\n  2. Remove the worn nozzle tip (SP-NOZ-450) with the hot wrench\n  3. Fit the new nozzle tip and check the heater band reading\n  4. Run 5 test shots and confirm full parts with no drooling\nHo jaye to isi number par 'done' bhej dena."
+    },
+    "guard": {
+      "passed": true,
+      "findings": []
+    },
+    "audit": [
+      "intake: voice note (transcript)",
+      "extraction: machine=INJ-1 codes=[] symptoms=['leakage', 'nozzle', 'pressure_drop']",
+      "match: fix=F-103 abstained=False",
+      "decision: APPROVE cost_inr=3400 human_approval_pending=False",
+      "guard: passed=True"
+    ]
+  },
+  {
+    "case_id": "case-3-photo-en-error-code",
+    "backend": "local-fallback (TF-IDF) — set SIE_API_KEY for SIE Serverless",
+    "input": {
+      "format": "photo",
+      "format_label": "photo of nameplate / alarm screen (OCR text)",
+      "language": "en",
+      "raw": "VMC-850 CNC MILLING MACHINE 3 ALARM E-118 TOOL CHANGER JAM Photo attached. Tool stuck in the spindle, machine CNC-3, changer arm half moved."
+    },
+    "extraction": {
+      "machine_id": "CNC-3",
+      "machine_confidence": 0.99,
+      "machine_evidence": [
+        "explicit id CNC-3",
+        "model VMC-850",
+        "name word 'milling'",
+        "name word 'machine'",
+        "reference 'cnc'",
+        "reference 'milling'",
+        "reference 'vmc'"
+      ],
+      "error_codes": [
+        "E-118"
+      ],
+      "symptoms": [
+        "alarm",
+        "jam",
+        "spindle",
+        "tool_changer"
+      ],
+      "language": "en"
+    },
+    "match": {
+      "fix_id": "F-107",
+      "confidence": 0.925,
+      "abstained": false,
+      "candidates": [
+        {
+          "fix_id": "F-107",
+          "machine_id": "CNC-3",
+          "confidence": 0.925,
+          "signals": {
+            "semantic": 0.814,
+            "error_code_match": true,
+            "symptom_overlap": 1.0,
+            "machine_match": true
+          }
+        },
+        {
+          "fix_id": "F-101",
+          "machine_id": "CNC-3",
+          "confidence": 0.338,
+          "signals": {
+            "semantic": 0.178,
+            "error_code_match": false,
+            "symptom_overlap": 0.667,
+            "machine_match": true
+          }
+        },
+        {
+          "fix_id": "F-102",
+          "machine_id": "CNC-3",
+          "confidence": 0.222,
+          "signals": {
+            "semantic": 0.096,
+            "error_code_match": false,
+            "symptom_overlap": 0.333,
+            "machine_match": true
+          }
+        }
+      ]
+    },
+    "decision": {
+      "status": "APPROVE",
+      "reasons": [
+        "Matched past fix F-107 (Tool changer jam with alarm E-118) with confidence 0.93.",
+        "No parts needed; procedure only, no cost.",
+        "Approved for in-house repair by the reporting technician."
+      ],
+      "missing": [],
+      "estimated_cost_inr": 0,
+      "pending_human_approval": false,
+      "fix_id": "F-107"
+    },
+    "reply": {
+      "language": "en",
+      "text": "Understood. CNC Milling Machine 3 has had this problem before: Tool changer jam with alarm E-118. Root cause last time: Dirty tool taper and misaligned changer arm sensor. Fix steps:\n  1. Lock out the machine before reaching into the changer\n  2. Use the manual tool-release to free the stuck tool\n  3. Clean the tool taper and spindle taper with a lint-free cloth\n  4. Re-align the arm sensor and run 3 empty tool changes\nReply 'done' on this number when finished."
+    },
+    "guard": {
+      "passed": true,
+      "findings": []
+    },
+    "audit": [
+      "intake: photo of nameplate / alarm screen (OCR text)",
+      "extraction: machine=CNC-3 codes=['E-118'] symptoms=['alarm', 'jam', 'spindle', 'tool_changer']",
+      "match: fix=F-107 abstained=False",
+      "decision: APPROVE cost_inr=0 human_approval_pending=False",
+      "guard: passed=True"
+    ]
+  },
+  {
+    "case_id": "case-4-text-hinglish-ambiguous",
+    "backend": "local-fallback (TF-IDF) — set SIE_API_KEY for SIE Serverless",
+    "input": {
+      "format": "text",
+      "format_label": "WhatsApp text message",
+      "language": "hi-Latn (Hinglish)",
+      "raw": "Machine band ho gayi hai, chal nahi rahi. Jaldi dekho."
+    },
+    "extraction": {
+      "machine_id": null,
+      "machine_confidence": 0.0,
+      "machine_evidence": [],
+      "error_codes": [],
+      "symptoms": [
+        "start_failure",
+        "stopped"
+      ],
+      "language": "hi-Latn (Hinglish)"
+    },
+    "match": {
+      "fix_id": null,
+      "confidence": 0.158,
+      "abstained": true,
+      "candidates": [
+        {
+          "fix_id": "F-104",
+          "machine_id": "GEN-2",
+          "confidence": 0.158,
+          "signals": {
+            "semantic": 0.186,
+            "error_code_match": false,
+            "symptom_overlap": 0.333,
+            "machine_match": false
+          }
+        },
+        {
+          "fix_id": "F-103",
+          "machine_id": "INJ-1",
+          "confidence": 0.039,
+          "signals": {
+            "semantic": 0.099,
+            "error_code_match": false,
+            "symptom_overlap": 0.0,
+            "machine_match": false
+          }
+        },
+        {
+          "fix_id": "F-101",
+          "machine_id": "CNC-3",
+          "confidence": 0.006,
+          "signals": {
+            "semantic": 0.016,
+            "error_code_match": false,
+            "symptom_overlap": 0.0,
+            "machine_match": false
+          }
+        }
+      ]
+    },
+    "decision": {
+      "status": "ASK",
+      "reasons": [
+        "Not enough information to match a known fix safely — asking instead of guessing."
+      ],
+      "missing": [
+        "which machine"
+      ],
+      "estimated_cost_inr": 0,
+      "pending_human_approval": false,
+      "fix_id": null
+    },
+    "reply": {
+      "language": "hi-Latn (Hinglish)",
+      "text": "Samajh gaya, report log ho gaya hai. Lekin abhi pakka fix batana safe nahi hoga — mujhe ye batao: (1) kaun si machine hai (uspar likha number, jaise CNC-3)? (2) screen par koi alarm code dikh raha hai? (3) band hone se pehle machine kya kar rahi thi? Ye milte hi main turant fix bhej dunga."
+    },
+    "guard": {
+      "passed": true,
+      "findings": []
+    },
+    "audit": [
+      "intake: WhatsApp text message",
+      "extraction: machine=None codes=[] symptoms=['start_failure', 'stopped']",
+      "match: fix=None abstained=True",
+      "decision: ASK cost_inr=0 human_approval_pending=False",
+      "guard: passed=True"
+    ]
+  },
+  {
+    "case_id": "case-5-voice-en-held-by-rule",
+    "backend": "local-fallback (TF-IDF) — set SIE_API_KEY for SIE Serverless",
+    "input": {
+      "format": "voice",
+      "format_label": "voice note (transcript)",
+      "language": "en",
+      "raw": "Generator 2 failed to start this morning. It cranks but doesn't fire, and the battery looks weak. Whole plant is on the other DG set."
+    },
+    "extraction": {
+      "machine_id": "GEN-2",
+      "machine_confidence": 0.99,
+      "machine_evidence": [
+        "name word 'generator'",
+        "reference 'generator'",
+        "reference 'dg'"
+      ],
+      "error_codes": [],
+      "symptoms": [
+        "battery_weak",
+        "cranking",
+        "start_failure"
+      ],
+      "language": "en"
+    },
+    "match": {
+      "fix_id": "F-104",
+      "confidence": 0.637,
+      "abstained": false,
+      "candidates": [
+        {
+          "fix_id": "F-104",
+          "machine_id": "GEN-2",
+          "confidence": 0.637,
+          "signals": {
+            "semantic": 0.718,
+            "error_code_match": false,
+            "symptom_overlap": 1.0,
+            "machine_match": true
+          }
+        },
+        {
+          "fix_id": "F-103",
+          "machine_id": "INJ-1",
+          "confidence": 0.036,
+          "signals": {
+            "semantic": 0.09,
+            "error_code_match": false,
+            "symptom_overlap": 0.0,
+            "machine_match": false
+          }
+        },
+        {
+          "fix_id": "F-105",
+          "machine_id": "AIR-1",
+          "confidence": 0.031,
+          "signals": {
+            "semantic": 0.078,
+            "error_code_match": false,
+            "symptom_overlap": 0.0,
+            "machine_match": false
+          }
+        }
+      ]
+    },
+    "decision": {
+      "status": "HOLD",
+      "reasons": [
+        "Matched past fix F-104 (Generator cranks but fails to start) with confidence 0.64.",
+        "Estimated part cost Rs 14,500 exceeds the technician authority limit of Rs 10,000 — held for supervisor approval before any money is committed."
+      ],
+      "missing": [],
+      "estimated_cost_inr": 14500,
+      "pending_human_approval": true,
+      "fix_id": "F-104"
+    },
+    "reply": {
+      "language": "en",
+      "text": "Report received. For Diesel Generator 2 I found the past fix: Generator cranks but fails to start. This case is on hold — Estimated part cost Rs 14,500 exceeds the technician authority limit of Rs 10,000 — held for supervisor approval before any money is committed. I will send the steps as soon as the supervisor approves. Please keep the machine stopped until then."
+    },
+    "guard": {
+      "passed": true,
+      "findings": []
+    },
+    "audit": [
+      "intake: voice note (transcript)",
+      "extraction: machine=GEN-2 codes=[] symptoms=['battery_weak', 'cranking', 'start_failure']",
+      "match: fix=F-104 abstained=False",
+      "decision: HOLD cost_inr=14500 human_approval_pending=True",
+      "guard: passed=True"
+    ]
+  }
+]
