@@ -1,0 +1,81 @@
+Backend: SIE Serverless (sie-sdk)
+
+==============================================================================
+case-1-text-en-straightforward  [WhatsApp text message, en]
+INPUT : CNC machine 3 spindle is getting very hot and alarm E-402 comes after 20 minutes of running. Please send the fix.
+EXTRACT: machine=CNC-3 (conf 0.78) codes=['E-402'] symptoms=['alarm', 'overheating', 'spindle']
+MATCH : fix=F-101 confidence=0.928 abstained=False
+DECIDE: APPROVE | cost Rs 850 | human approval pending: False
+        - Matched past fix F-101 (Spindle overheating with alarm E-402) with confidence 0.93.
+        - Parts in stock: Coolant pump filter x1 (stock 4). Estimated cost Rs 850, within the technician authority limit.
+        - Approved for in-house repair by the reporting technician.
+REPLY (en): Understood. CNC Milling Machine 3 has had this problem before: Spindle overheating with alarm E-402. Root cause last time: Clogged coolant pump filter starving spindle cooling. Fix steps:
+  1. Stop the machine and let the spindle cool below 40 C
+  2. Open the coolant pump cover and remove the filter (SP-CPF-01)
+  3. Fit the new filter and top up coolant to the mark
+  4. Run the spindle at 2000 rpm for 5 minutes and confirm no alarm
+Reply 'done' on this number when finished.
+GUARD : passed=True []
+CHECK : expected status=APPROVE fix=F-101 -> PASS
+==============================================================================
+case-2-voice-hinglish-messy-reference  [voice note (transcript), hi-Latn (Hinglish)]
+INPUT : Bhaiya, woh teesri wali badi machine jo plastic ke part banati hai, usme pressure nahi ban raha, plastic bahar aa raha hai nozzle se, part chhote ban rahe hain.
+EXTRACT: machine=INJ-1 (conf 0.99) codes=[] symptoms=['leakage', 'nozzle', 'pressure_drop']
+MATCH : fix=F-103 confidence=0.645 abstained=False
+DECIDE: APPROVE | cost Rs 3,400 | human approval pending: False
+        - Matched past fix F-103 (Nozzle leakage with moulding pressure drop) with confidence 0.65.
+        - Parts in stock: Nozzle tip IM-450 x1 (stock 2). Estimated cost Rs 3,400, within the technician authority limit.
+        - Approved for in-house repair by the reporting technician.
+REPLY (hi-Latn (Hinglish)): Samajh gaya. Injection Moulding Machine 1 par pehle bhi ye problem aayi thi: Nozzle leakage with moulding pressure drop. Kaaran: Worn nozzle tip letting melt escape so pressure cannot build. Fix ke steps:
+  1. Purge the barrel and bring the nozzle to working temperature
+  2. Remove the worn nozzle tip (SP-NOZ-450) with the hot wrench
+  3. Fit the new nozzle tip and check the heater band reading
+  4. Run 5 test shots and confirm full parts with no drooling
+Ho jaye to isi number par 'done' bhej dena.
+GUARD : passed=True []
+CHECK : expected status=APPROVE fix=F-103 -> PASS
+==============================================================================
+case-3-photo-en-error-code  [photo of nameplate / alarm screen (OCR text), en]
+INPUT : VMC-850 CNC MILLING MACHINE 3 ALARM E-118 TOOL CHANGER JAM Photo attached. Tool stuck in the spindle, machine CNC-3, changer arm half moved.
+EXTRACT: machine=CNC-3 (conf 0.99) codes=['E-118'] symptoms=['alarm', 'jam', 'spindle', 'tool_changer']
+MATCH : fix=F-107 confidence=0.943 abstained=False
+DECIDE: APPROVE | cost Rs 0 | human approval pending: False
+        - Matched past fix F-107 (Tool changer jam with alarm E-118) with confidence 0.94.
+        - No parts needed; procedure only, no cost.
+        - Approved for in-house repair by the reporting technician.
+REPLY (en): Understood. CNC Milling Machine 3 has had this problem before: Tool changer jam with alarm E-118. Root cause last time: Dirty tool taper and misaligned changer arm sensor. Fix steps:
+  1. Lock out the machine before reaching into the changer
+  2. Use the manual tool-release to free the stuck tool
+  3. Clean the tool taper and spindle taper with a lint-free cloth
+  4. Re-align the arm sensor and run 3 empty tool changes
+Reply 'done' on this number when finished.
+GUARD : passed=True []
+CHECK : expected status=APPROVE fix=F-107 -> PASS
+==============================================================================
+case-4-text-hinglish-ambiguous  [WhatsApp text message, hi-Latn (Hinglish)]
+INPUT : Machine band ho gayi hai, chal nahi rahi. Jaldi dekho.
+EXTRACT: machine=None (conf 0.0) codes=[] symptoms=['start_failure', 'stopped']
+MATCH : fix=None confidence=0.308 abstained=True
+DECIDE: ASK | cost Rs 0 | human approval pending: False
+        - Not enough information to match a known fix safely — asking instead of guessing.
+REPLY (hi-Latn (Hinglish)): Samajh gaya, report log ho gaya hai. Lekin abhi pakka fix batana safe nahi hoga — mujhe ye batao: (1) kaun si machine hai (uspar likha number, jaise CNC-3)? (2) screen par koi alarm code dikh raha hai? (3) band hone se pehle machine kya kar rahi thi? Ye milte hi main turant fix bhej dunga.
+GUARD : passed=True []
+CHECK : expected status=ASK fix=None -> PASS
+==============================================================================
+case-5-voice-en-held-by-rule  [voice note (transcript), en]
+INPUT : Generator 2 failed to start this morning. It cranks but doesn't fire, and the battery looks weak. Whole plant is on the other DG set.
+EXTRACT: machine=GEN-2 (conf 0.99) codes=[] symptoms=['battery_weak', 'cranking', 'start_failure']
+MATCH : fix=F-104 confidence=0.699 abstained=False
+DECIDE: HOLD | cost Rs 14,500 | human approval pending: True
+        - Matched past fix F-104 (Generator cranks but fails to start) with confidence 0.70.
+        - Estimated part cost Rs 14,500 exceeds the technician authority limit of Rs 10,000 — held for supervisor approval before any money is committed.
+REPLY (en): Report received. For Diesel Generator 2 I found the past fix: Generator cranks but fails to start. This case is on hold — Estimated part cost Rs 14,500 exceeds the technician authority limit of Rs 10,000 — held for supervisor approval before any money is committed. I will send the steps as soon as the supervisor approves. Please keep the machine stopped until then.
+GUARD : passed=True []
+CHECK : expected status=HOLD fix=F-104 -> PASS
+==============================================================================
+SUMMARY: 5/5 cases behaved as expected
+Formats covered: ['photo', 'text', 'voice'] | Languages covered: ['en', 'hi-Latn (Hinglish)']
+Messy reference matched: case 2 -> F-103 (machine INJ-1)
+Ambiguous case asked, not guessed: case 4 -> ASK
+Rule-held case: case 5 -> HOLD (Rs 14,500)
+Structured records written to /home/hatch/workspace/inferathon/build-clean/demo/results.json

@@ -12,6 +12,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m unittest discover -s tests   # 9 test, semua lulus
 .venv/bin/python demo/run_demo.py                # 5 kasus, transkrip penuh + demo/results.json
 ```
+Catatan: `demo/results.json` di repo adalah hasil run **live SIE Serverless**
+(6 Des 2026). Menjalankan ulang tanpa `SIE_API_KEY` memakai backend lokal
+TF-IDF dan tetap 5/5, tapi akan menimpa results.json dengan record backend
+lokal — backend aktif selalu tercantum di setiap record.
 
 Checklist demo wajib Track 1 — semua terpenuhi:
 - [x] 5 kasus melintasi 3 format input (teks WhatsApp, voice note, foto OCR) + 2 bahasa (Inggris, Hinglish)
@@ -23,15 +27,20 @@ Checklist demo wajib Track 1 — semua terpenuhi:
 - [x] README dibuka 4 baris Workflow/Input/Action/Proof + baris izin republish Superlinked
 - [x] Lisensi MIT, repo publik
 
-## Satu langkah yang mengangkat kualitas submit (butuh Dias, ±5 menit)
-Kode sudah memakai SIE (encode bge-m3 + rerank + guard) lewat `sie-sdk`, tapi
-API key SIE belum ada, jadi demo saat ini jalan dengan backend lokal
-(TF-IDF) — backend aktif selalu dinyatakan terbuka di output.
+## Status SIE live — SELESAI (6 Des 2026)
+- [x] Dias terdaftar di console.superlinked.com (kredit peserta $20, 1 API key aktif region US); key tersimpan aman, tidak pernah ditulis ke repo/chat.
+- [x] Kredensial terverifikasi: panggilan encode `BAAI/bge-m3` ke SIE Serverless → HTTP 200, embedding 1024 dimensi.
+- [x] Demo 5 kasus dijalankan ulang dengan backend **SIE Serverless live** — 5/5 PASS, `demo/results.json` sekarang berisi record dengan backend "SIE Serverless (sie-sdk)" (transkrip lengkap: `demo/live-run.log`).
+- [x] Primitive `score` (reranker `Qwen/Qwen3-Reranker-0.6B`) juga terverifikasi live: fix yang cocok peringkat pertama (skor 1.0 vs ~0.0001).
+- [x] Test suite tetap 9/9 lulus.
 
-Untuk mode live sebelum submit:
-1. Dias daftar di https://console.superlinked.com (kredit gratis peserta $20).
-2. Buat API key, lalu jalankan: `SIE_API_KEY=<key> .venv/bin/python demo/run_demo.py`
-3. Output demo akan menyebut backend "SIE Serverless (sie-sdk)".
+Perbaikan kode selama proses live (sudah ter-push): ID model SIE penuh
+(`BAAI/bge-m3`, `Qwen/Qwen3-Reranker-0.6B` — katalog serverless tidak
+menyediakan bge-reranker) dan parsing hasil SDK memakai helper resmi
+`sie_sdk.dense_embedding`.
+
+## Sisa langkah untuk submit final (7 Des 2026)
+- Submit final ke halaman GeekRoom/Infer-a-thon memakai teks form di bawah — belum dilakukan, sesuai rencana submit 7 Des.
 
 ## Teks singkat untuk form submit (Inggris)
 > ShopFloor FixDesk turns the way machine breakdowns are really reported on

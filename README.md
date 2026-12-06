@@ -24,7 +24,7 @@ use, in the language they already speak.
 ```
 intake (text / voice transcript / photo OCR)
   -> typed extraction      machine, error codes, symptoms, language
-  -> SIE matching          encode (bge-m3) embeddings + symptom/code signals
+  -> SIE matching          encode (BAAI/bge-m3) embeddings + symptom/code signals
                            -> past fix + confidence; abstain below threshold
   -> rule engine           stock? contract? cost vs authority limit?
                            -> APPROVE / ASK / HOLD, each with reasons
@@ -39,9 +39,9 @@ The agent is built on Superlinked Inference Engine primitives:
 
 | Primitive | Model | Used for |
 |---|---|---|
-| `encode` | `bge-m3` | Embedding reports and past fixes for semantic matching |
-| `score` | `bge-reranker-v2-m3` | Reranking candidate past fixes |
-| `generate` | guard model | Checking every outgoing message |
+| `encode` | `BAAI/bge-m3` | Embedding reports and past fixes for semantic matching |
+| `score` | `Qwen/Qwen3-Reranker-0.6B` | Reranking candidate past fixes |
+| guard contract | deterministic checks | Every outgoing message is checked (money promises, personal data, unsafe instructions) before it is sent |
 
 With `SIE_API_KEY` set (free $20 participant credit from
 [console.superlinked.com](https://console.superlinked.com)), calls go to
@@ -50,6 +50,13 @@ pipeline runs on a local TF-IDF implementation of the same primitives so
 the workflow is fully testable offline — the active backend is printed at
 the top of every demo run and stored in every output record. Nothing is
 mocked silently.
+
+**Verified live on 6 Dec 2026:** the records in `demo/results.json` were
+produced by a real run against SIE Serverless — every record's `backend`
+field reads `SIE Serverless (sie-sdk)`, all 5 cases behaved as expected
+(full transcript in `demo/live-run.log`), and the `score` reranker was
+exercised live against the same catalog (the matching fix ranked first,
+score 1.0 vs ~0.0001 for the unrelated fixes).
 
 ## Run it
 

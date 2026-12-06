@@ -2,7 +2,7 @@
 
 ShopFloor FixDesk is built on SIE primitives:
 
-- ``encode``  (model ``bge-m3``)      -> embeddings for fix-history matching
+- ``encode``  (model ``BAAI/bge-m3``) -> embeddings for fix-history matching
 - ``score``   (reranker model)       -> reranking candidate past fixes
 - ``generate``(guard model)          -> outgoing-message guard check
 
@@ -19,8 +19,8 @@ import os
 import re
 from collections import Counter
 
-EMBED_MODEL = "bge-m3"
-RERANK_MODEL = "bge-reranker-v2-m3"
+EMBED_MODEL = "BAAI/bge-m3"
+RERANK_MODEL = "Qwen/Qwen3-Reranker-0.6B"
 GUARD_MODEL = "llama-guard-3-8b"
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)?")
@@ -80,21 +80,22 @@ class SIEBackend:
         self._client = SIEClient(api_key=api_key)
 
     def encode(self, texts):
+        from sie_sdk import dense_embedding  # SDK's canonical result extractor
+
         items = [{"text": t} for t in texts]
         result = self._client.encode(EMBED_MODEL, items)
         results = result if isinstance(result, list) else [result]
-        vectors = []
-        for r in results:
-            vec = getattr(r, "dense_embedding", None) or getattr(r, "embedding", None)
-            vectors.append(list(vec))
-        return vectors
+        return [dense_embedding(r) for r in results]
 
     def score(self, query_text, doc_texts):
-        result = self._client.score(
-            RERANK_MODEL, {"text": query_text}, [{"text": t} for t in doc_texts]
-        )
-        scores = getattr(result, "scores", None) or []
-        return [float(s) for s in scores]
+        items = [{"id": f"doc-{i}", "text": t} for i, t in enumerate(doc_texts)]
+        result = self._client.score(RERANK_MODEL, {"text": query_text}, items)
+        entries = result.get("scores", []) if isinstance(result, dict) else []
+        scores = [0.0] * len(doc_texts)
+        for entry in entries:
+            idx = int(str(entry["item_id"]).removeprefix("doc-"))
+            scores[idx] = float(entry["score"])
+        return scores
 
 
 def get_backend(corpus):

@@ -1,7 +1,7 @@
 [
   {
     "case_id": "case-1-text-en-straightforward",
-    "backend": "local-fallback (TF-IDF) — set SIE_API_KEY for SIE Serverless",
+    "backend": "SIE Serverless (sie-sdk)",
     "input": {
       "format": "text",
       "format_label": "WhatsApp text message",
@@ -27,15 +27,15 @@
     },
     "match": {
       "fix_id": "F-101",
-      "confidence": 0.818,
+      "confidence": 0.928,
       "abstained": false,
       "candidates": [
         {
           "fix_id": "F-101",
           "machine_id": "CNC-3",
-          "confidence": 0.818,
+          "confidence": 0.928,
           "signals": {
-            "semantic": 0.489,
+            "semantic": 0.82,
             "error_code_match": true,
             "symptom_overlap": 1.0,
             "machine_match": true
@@ -44,9 +44,9 @@
         {
           "fix_id": "F-107",
           "machine_id": "CNC-3",
-          "confidence": 0.268,
+          "confidence": 0.421,
           "signals": {
-            "semantic": 0.213,
+            "semantic": 0.594,
             "error_code_match": false,
             "symptom_overlap": 0.333,
             "machine_match": true
@@ -55,9 +55,9 @@
         {
           "fix_id": "F-102",
           "machine_id": "CNC-3",
-          "confidence": 0.23,
+          "confidence": 0.419,
           "signals": {
-            "semantic": 0.117,
+            "semantic": 0.588,
             "error_code_match": false,
             "symptom_overlap": 0.333,
             "machine_match": true
@@ -68,7 +68,7 @@
     "decision": {
       "status": "APPROVE",
       "reasons": [
-        "Matched past fix F-101 (Spindle overheating with alarm E-402) with confidence 0.82.",
+        "Matched past fix F-101 (Spindle overheating with alarm E-402) with confidence 0.93.",
         "Parts in stock: Coolant pump filter x1 (stock 4). Estimated cost Rs 850, within the technician authority limit.",
         "Approved for in-house repair by the reporting technician."
       ],
@@ -95,7 +95,7 @@
   },
   {
     "case_id": "case-2-voice-hinglish-messy-reference",
-    "backend": "local-fallback (TF-IDF) — set SIE_API_KEY for SIE Serverless",
+    "backend": "SIE Serverless (sie-sdk)",
     "input": {
       "format": "voice",
       "format_label": "voice note (transcript)",
@@ -121,15 +121,15 @@
     },
     "match": {
       "fix_id": "F-103",
-      "confidence": 0.556,
+      "confidence": 0.645,
       "abstained": false,
       "candidates": [
         {
           "fix_id": "F-103",
           "machine_id": "INJ-1",
-          "confidence": 0.556,
+          "confidence": 0.645,
           "signals": {
-            "semantic": 0.515,
+            "semantic": 0.738,
             "error_code_match": false,
             "symptom_overlap": 1.0,
             "machine_match": true
@@ -138,20 +138,20 @@
         {
           "fix_id": "F-105",
           "machine_id": "AIR-1",
-          "confidence": 0.194,
+          "confidence": 0.379,
           "signals": {
-            "semantic": 0.173,
+            "semantic": 0.636,
             "error_code_match": false,
             "symptom_overlap": 0.5,
             "machine_match": false
           }
         },
         {
-          "fix_id": "F-101",
-          "machine_id": "CNC-3",
-          "confidence": 0.003,
+          "fix_id": "F-104",
+          "machine_id": "GEN-2",
+          "confidence": 0.207,
           "signals": {
-            "semantic": 0.008,
+            "semantic": 0.516,
             "error_code_match": false,
             "symptom_overlap": 0.0,
             "machine_match": false
@@ -162,7 +162,7 @@
     "decision": {
       "status": "APPROVE",
       "reasons": [
-        "Matched past fix F-103 (Nozzle leakage with moulding pressure drop) with confidence 0.56.",
+        "Matched past fix F-103 (Nozzle leakage with moulding pressure drop) with confidence 0.65.",
         "Parts in stock: Nozzle tip IM-450 x1 (stock 2). Estimated cost Rs 3,400, within the technician authority limit.",
         "Approved for in-house repair by the reporting technician."
       ],
@@ -189,7 +189,7 @@
   },
   {
     "case_id": "case-3-photo-en-error-code",
-    "backend": "local-fallback (TF-IDF) — set SIE_API_KEY for SIE Serverless",
+    "backend": "SIE Serverless (sie-sdk)",
     "input": {
       "format": "photo",
       "format_label": "photo of nameplate / alarm screen (OCR text)",
@@ -221,15 +221,15 @@
     },
     "match": {
       "fix_id": "F-107",
-      "confidence": 0.925,
+      "confidence": 0.943,
       "abstained": false,
       "candidates": [
         {
           "fix_id": "F-107",
           "machine_id": "CNC-3",
-          "confidence": 0.925,
+          "confidence": 0.943,
           "signals": {
-            "semantic": 0.814,
+            "semantic": 0.857,
             "error_code_match": true,
             "symptom_overlap": 1.0,
             "machine_match": true
@@ -238,9 +238,9 @@
         {
           "fix_id": "F-101",
           "machine_id": "CNC-3",
-          "confidence": 0.338,
+          "confidence": 0.503,
           "signals": {
-            "semantic": 0.178,
+            "semantic": 0.59,
             "error_code_match": false,
             "symptom_overlap": 0.667,
             "machine_match": true
@@ -249,9 +249,9 @@
         {
           "fix_id": "F-102",
           "machine_id": "CNC-3",
-          "confidence": 0.222,
+          "confidence": 0.409,
           "signals": {
-            "semantic": 0.096,
+            "semantic": 0.564,
             "error_code_match": false,
             "symptom_overlap": 0.333,
             "machine_match": true
@@ -262,7 +262,7 @@
     "decision": {
       "status": "APPROVE",
       "reasons": [
-        "Matched past fix F-107 (Tool changer jam with alarm E-118) with confidence 0.93.",
+        "Matched past fix F-107 (Tool changer jam with alarm E-118) with confidence 0.94.",
         "No parts needed; procedure only, no cost.",
         "Approved for in-house repair by the reporting technician."
       ],
@@ -289,7 +289,7 @@
   },
   {
     "case_id": "case-4-text-hinglish-ambiguous",
-    "backend": "local-fallback (TF-IDF) — set SIE_API_KEY for SIE Serverless",
+    "backend": "SIE Serverless (sie-sdk)",
     "input": {
       "format": "text",
       "format_label": "WhatsApp text message",
@@ -309,37 +309,37 @@
     },
     "match": {
       "fix_id": null,
-      "confidence": 0.158,
+      "confidence": 0.308,
       "abstained": true,
       "candidates": [
         {
           "fix_id": "F-104",
           "machine_id": "GEN-2",
-          "confidence": 0.158,
+          "confidence": 0.308,
           "signals": {
-            "semantic": 0.186,
+            "semantic": 0.561,
             "error_code_match": false,
             "symptom_overlap": 0.333,
             "machine_match": false
           }
         },
         {
-          "fix_id": "F-103",
-          "machine_id": "INJ-1",
-          "confidence": 0.039,
+          "fix_id": "F-107",
+          "machine_id": "CNC-3",
+          "confidence": 0.213,
           "signals": {
-            "semantic": 0.099,
+            "semantic": 0.531,
             "error_code_match": false,
             "symptom_overlap": 0.0,
             "machine_match": false
           }
         },
         {
-          "fix_id": "F-101",
+          "fix_id": "F-102",
           "machine_id": "CNC-3",
-          "confidence": 0.006,
+          "confidence": 0.187,
           "signals": {
-            "semantic": 0.016,
+            "semantic": 0.467,
             "error_code_match": false,
             "symptom_overlap": 0.0,
             "machine_match": false
@@ -377,7 +377,7 @@
   },
   {
     "case_id": "case-5-voice-en-held-by-rule",
-    "backend": "local-fallback (TF-IDF) — set SIE_API_KEY for SIE Serverless",
+    "backend": "SIE Serverless (sie-sdk)",
     "input": {
       "format": "voice",
       "format_label": "voice note (transcript)",
@@ -402,37 +402,37 @@
     },
     "match": {
       "fix_id": "F-104",
-      "confidence": 0.637,
+      "confidence": 0.699,
       "abstained": false,
       "candidates": [
         {
           "fix_id": "F-104",
           "machine_id": "GEN-2",
-          "confidence": 0.637,
+          "confidence": 0.699,
           "signals": {
-            "semantic": 0.718,
+            "semantic": 0.872,
             "error_code_match": false,
             "symptom_overlap": 1.0,
             "machine_match": true
           }
         },
         {
-          "fix_id": "F-103",
-          "machine_id": "INJ-1",
-          "confidence": 0.036,
+          "fix_id": "F-105",
+          "machine_id": "AIR-1",
+          "confidence": 0.212,
           "signals": {
-            "semantic": 0.09,
+            "semantic": 0.529,
             "error_code_match": false,
             "symptom_overlap": 0.0,
             "machine_match": false
           }
         },
         {
-          "fix_id": "F-105",
-          "machine_id": "AIR-1",
-          "confidence": 0.031,
+          "fix_id": "F-101",
+          "machine_id": "CNC-3",
+          "confidence": 0.204,
           "signals": {
-            "semantic": 0.078,
+            "semantic": 0.511,
             "error_code_match": false,
             "symptom_overlap": 0.0,
             "machine_match": false
@@ -443,7 +443,7 @@
     "decision": {
       "status": "HOLD",
       "reasons": [
-        "Matched past fix F-104 (Generator cranks but fails to start) with confidence 0.64.",
+        "Matched past fix F-104 (Generator cranks but fails to start) with confidence 0.70.",
         "Estimated part cost Rs 14,500 exceeds the technician authority limit of Rs 10,000 — held for supervisor approval before any money is committed."
       ],
       "missing": [],
